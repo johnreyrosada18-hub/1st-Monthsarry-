@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Bebu ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffd1dc, #ff9eb5, #ffe0e9);
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+.card {
+    background: #fffafa;
+    width: 88%;
+    max-width: 390px;
+    padding: 35px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(150, 50, 80, 0.2);
+    position: relative;
+    z-index: 2;
+}
+
+.heart {
+    font-size: 48px;
+    animation: heartbeat 1s infinite;
+}
+
+h1 {
+    color: #e75480;
+    font-size: 27px;
+    margin: 18px 0;
+}
+
+p {
+    color: #684653;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+button {
+    background: #e75480;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+}
+
+.message {
+    display: none;
+    animation: fadeIn 1.2s ease;
+}
+
+.signature {
+    color: #e75480;
+    font-weight: bold;
+    font-size: 19px;
+    margin-top: 20px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 7s linear infinite;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="heart">💌</div>
+
+    <div id="opening">
+        <h1>Hey, Bebu! ❤️</h1>
+        <p>I have something for you...</p>
+        <button onclick="openMessage()">Open my message 💗</button>
+    </div>
+
+    <div class="message" id="message">
+        <div class="heart">❤️</div>
+
+        <h1>Happy 1st Monthsary, Bebu!</h1>
+
+        <p>
+            I’m so thankful na nakilala kita and I’m really happy na dumating ka sa buhay ko.
+            I hope na mas tumagal pa tayo and marami pa tayong monthsary na ma-celebrate together.
+            Sana mas marami pa tayong memories na mabuo at more boobies to come.🤭
+        </p>
+
+        <div class="signature">
+            I love you, Bebu! ❤️
+            <br><br>
+            MUUAAHHH! 💋
+        </div>
+
+        <div style="font-size: 25px; margin-top: 20px;">
+            💗 💕 🥹 💞 💘
+        </div>
+    </div>
+
+</div>
+
+<script>
+function openMessage() {
+    document.getElementById("opening").style.display = "none";
+    document.getElementById("message").style.display = "block";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating";
+    heart.innerHTML = ["❤️", "💕", "💗", "💖"][Math.floor(Math.random() * 4)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
